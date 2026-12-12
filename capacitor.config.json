@@ -1,0 +1,11 @@
+{
+  "appId": "com.mindtrace.app",
+  "appName": "知念 MindTrace",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
