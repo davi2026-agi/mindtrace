@@ -50,12 +50,55 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#a99570;box-sh
 @keyframes mtEntry{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* iOS-inspired visual system and floating navigation */
+:root{--paper:#f4f2ed;--ink:#24231f;--muted:#88847b;--accent:#76674d;--line:#e9e5dc;--surface:rgba(255,254,250,.88)}
+html{scroll-padding-top:22px}
+body{background:radial-gradient(ellipse at 50% -10%,#fffdf7 0%,var(--paper) 58%);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.top{padding:32px 8px 20px}
+.eyebrow{font-size:10px;font-weight:650;letter-spacing:2.6px;color:#9b8b6d}
+.top h1{font-size:36px;font-weight:720;letter-spacing:-1.8px;margin:8px 0 3px}
+.sub{font-size:13px;letter-spacing:.1px;color:#858075}
+.card{background:var(--surface);border:1px solid rgba(226,220,208,.82);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(57,49,34,.045),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card h3{font-size:17px;letter-spacing:-.35px;font-weight:680;margin:0 0 14px}
+.topline h3{margin:0}
+label.muted{display:block;margin-top:15px;font-size:11px;font-weight:650;letter-spacing:.5px;color:#817968}
+.hint{border:1px solid #eee8dc;background:linear-gradient(135deg,#f8f4eb,#f4efe4);border-radius:17px;padding:15px;color:#74664d}
+textarea,input,select{border-radius:15px;border-color:#e7e2d9;background:rgba(255,255,255,.8);padding:14px;font-size:14px}
+textarea{min-height:158px;line-height:1.65}
+button,.pill{border-radius:14px;border-color:#e5dfd4;background:#faf8f2;color:#5e574b;font-size:13px;font-weight:570;padding:10px 14px}
+button.primary{background:linear-gradient(135deg,#78694f,#5f543f);border-color:transparent;color:#fff}
+#save{min-width:112px}
+#voice{background:#f1eee7;border-color:transparent}
+#export,#pdf{background:transparent}
+.pill{border-radius:999px;padding:8px 13px}
+.pill.active{background:#655a45;color:white;border-color:#655a45}
+.stats{gap:9px}
+.statbox{background:linear-gradient(145deg,#f7f4ec,#f0ece2);border:1px solid #eee8dc;border-radius:17px;padding:14px 12px}
+.stat{font-size:26px;letter-spacing:-1px;font-weight:720;color:#4c463a}
+.statbox .muted{font-size:10px;margin-top:3px}
+.entry{padding:17px 0;border-color:#eeeae2}
+.entry strong{font-size:15px;letter-spacing:-.2px}
+.entry p{font-size:13px;line-height:1.65;color:#69645b}
+.actions button{border-radius:12px}
+.heat{gap:4px}
+.heat i{border-radius:4px}
+.review{border:1px solid #eee8dc;background:#f8f5ee;border-radius:17px;padding:14px}
+.dock{position:fixed;z-index:20;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 7px 7px;border-radius:24px;border:1px solid rgba(255,255,255,.82);background:rgba(250,249,245,.84);box-shadow:0 10px 36px rgba(40,35,25,.14),inset 0 1px 0 white;backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5)}
+.dock-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;border-radius:16px;padding:7px 2px;color:#928c80;font-size:10px;font-weight:580}
+.dock-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-item.active{background:#eee9df;color:#62563f}
+.dock-item:active{transform:scale(.92)}
+#privacySection{margin-bottom:18px}
+@media(min-width:650px){body{padding-left:22px;padding-right:22px}.card{padding:24px}.dock{bottom:18px}}
+@media print{.dock{display:none!important}body{padding-bottom:0}}
+
 </style></head>
 <body>
 <header class="top"><div class="eyebrow">MINDTRACE · 私密思考日记</div><h1>知念</h1><div class="sub">记录真实思考，让每一次反省都留下痕迹。</div></header>
 <section id="lock" class="card"><h3>开启你的私人空间</h3><p class="muted">首次设置本地密码。内容使用设备本地加密保存，不会自动上传。</p><input id="pass" type="password" autocomplete="current-password" placeholder="设置或输入至少 6 位密码"><button class="primary" id="unlock">进入知念</button><p id="lockmsg" class="muted" role="status"></p></section>
 <main id="app" class="hidden">
-<section class="card">
+<section class="card" id="writeSection">
 <div class="topline"><div><div class="muted" id="today"></div><h3 id="editorHeading">今日叩问</h3></div><button class="small" id="cancelEdit" hidden>取消编辑</button></div>
 <div class="hint" id="prompt">今天，什么事情真正值得你投入时间？</div>
 <label class="muted">此刻心境</label><div class="row" id="moods"><button class="pill active" type="button">平静</button><button class="pill" type="button">通透</button><button class="pill" type="button">笃定</button><button class="pill" type="button">迷茫</button><button class="pill" type="button">焦虑</button></div>
@@ -64,13 +107,20 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#a99570;box-sh
 <div class="row"><button id="voice" type="button">🎙 语音输入</button><span class="muted" id="voiceStatus">支持的浏览器可直接语音转文字</span></div>
 <div class="row"><button class="primary" id="save">加密保存</button><button id="export">导出 Markdown</button><button id="pdf">导出 PDF</button></div><p class="muted" id="status" role="status">内容仅保存在本设备的本地存储中。</p>
 </section>
-<section class="card"><h3>成长概览</h3><div class="stats"><div class="statbox"><span class="stat" id="count">0</span><span class="muted">篇记录</span></div><div class="statbox"><span class="stat" id="days">0</span><span class="muted">记录天数</span></div><div class="statbox"><span class="stat" id="streak">0</span><span class="muted">连续记录</span></div></div></section>
-<section class="card"><h3>年度成长热力图</h3><p class="muted">过去 364 天的思考记录分布</p><div id="heatmap" class="heat"></div><p class="muted" id="heatSummary"></p></section>
-<section class="card"><div class="topline"><h3>本周反思目标</h3><span class="muted" id="goalProgress">0 / 3 天</span></div><div class="row"><label class="muted" for="weeklyGoal">每周目标天数</label><select id="weeklyGoal" style="max-width:130px;margin-left:auto"><option value="1">1 天</option><option value="2">2 天</option><option value="3" selected>3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="6">6 天</option><option value="7">7 天</option></select></div><div class="hint" id="goalMessage">持续记录，不必追求完美。</div></section>
-<section class="card"><h3>时光回顾</h3><div class="row"><button id="review30">回看 30 天前</button><button id="reviewYear">去年今日</button></div><div id="reviewResult" class="review muted">选择一个回顾入口，重新看看当时的自己。</div></section>
-<section class="card"><div class="topline"><h3>思考档案</h3><span class="muted" id="resultCount">0 条</span></div><input id="search" type="search" placeholder="搜索标题、正文、心境或主题"><div class="row" id="filters"><button class="pill active small" data-filter="全部">全部</button><button class="pill small" data-filter="自我认知">自我认知</button><button class="pill small" data-filter="职场决策">职场决策</button><button class="pill small" data-filter="财务极简">财务极简</button><button class="pill small" data-filter="亲密关系">亲密关系</button></div><div id="records"></div></section>
-<section class="card"><h3>数据与隐私</h3><p class="muted">记录使用 PBKDF2 派生密钥与 AES-GCM 加密后保存在本机。忘记密码将无法恢复内容。建议定期导出加密备份，并妥善保管密码。</p><div class="row"><button id="backup">导出加密备份</button><button id="restore">恢复加密备份</button><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></div><p class="muted" id="backupStatus"></p><p class="muted">当前版本不含账号、云同步、公开广场或支付功能。卸载应用或清除应用数据前，请先备份。</p></section>
+<section class="card" id="growthSection"><h3>成长概览</h3><div class="stats"><div class="statbox"><span class="stat" id="count">0</span><span class="muted">篇记录</span></div><div class="statbox"><span class="stat" id="days">0</span><span class="muted">记录天数</span></div><div class="statbox"><span class="stat" id="streak">0</span><span class="muted">连续记录</span></div></div></section>
+<section class="card" id="heatSection"><h3>年度成长热力图</h3><p class="muted">过去 364 天的思考记录分布</p><div id="heatmap" class="heat"></div><p class="muted" id="heatSummary"></p></section>
+<section class="card" id="goalSection"><div class="topline"><h3>本周反思目标</h3><span class="muted" id="goalProgress">0 / 3 天</span></div><div class="row"><label class="muted" for="weeklyGoal">每周目标天数</label><select id="weeklyGoal" style="max-width:130px;margin-left:auto"><option value="1">1 天</option><option value="2">2 天</option><option value="3" selected>3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="6">6 天</option><option value="7">7 天</option></select></div><div class="hint" id="goalMessage">持续记录，不必追求完美。</div></section>
+<section class="card" id="reviewSection"><h3>时光回顾</h3><div class="row"><button id="review30">回看 30 天前</button><button id="reviewYear">去年今日</button></div><div id="reviewResult" class="review muted">选择一个回顾入口，重新看看当时的自己。</div></section>
+<section class="card" id="archiveSection"><div class="topline"><h3>思考档案</h3><span class="muted" id="resultCount">0 条</span></div><input id="search" type="search" placeholder="搜索标题、正文、心境或主题"><div class="row" id="filters"><button class="pill active small" data-filter="全部">全部</button><button class="pill small" data-filter="自我认知">自我认知</button><button class="pill small" data-filter="职场决策">职场决策</button><button class="pill small" data-filter="财务极简">财务极简</button><button class="pill small" data-filter="亲密关系">亲密关系</button></div><div id="records"></div></section>
+<section class="card" id="privacySection"><h3>数据与隐私</h3><p class="muted">记录使用 PBKDF2 派生密钥与 AES-GCM 加密后保存在本机。忘记密码将无法恢复内容。建议定期导出加密备份，并妥善保管密码。</p><div class="row"><button id="backup">导出加密备份</button><button id="restore">恢复加密备份</button><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></div><p class="muted" id="backupStatus"></p><p class="muted">当前版本不含账号、云同步、公开广场或支付功能。卸载应用或清除应用数据前，请先备份。</p></section>
 </main>
+<nav id="dock" class="dock hidden" aria-label="主导航">
+<button class="dock-item active" data-go="writeSection" aria-label="记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>记录</span></button>
+<button class="dock-item" data-go="growthSection" aria-label="成长"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg><span>成长</span></button>
+<button class="dock-item" data-go="reviewSection" aria-label="回顾"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>回顾</span></button>
+<button class="dock-item" data-go="archiveSection" aria-label="档案"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>档案</span></button>
+<button class="dock-item" data-go="privacySection" aria-label="隐私"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>隐私</span></button>
+</nav>
 <script>
 const $=id=>document.getElementById(id);let key=null,items=[],mood='平静',editingId=null,activeFilter='全部';
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -84,7 +134,7 @@ async function unlock(){const p=$('pass').value;if(p.length<6){$('lockmsg').text
 try{let cfg=read();if(!cfg){const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);const check=await seal({ok:'mindtrace'});localStorage.setItem('mt-v1',JSON.stringify({salt:b64(salt),check,items:await seal([])}));cfg=read()}
 else{key=await derive(p,un64(cfg.salt));const v=await open(cfg.check);if(v.ok!=='mindtrace')throw Error('bad')}
 items=cfg.items?await open(cfg.items):[];if(!Array.isArray(items))throw Error('data');
-$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});render()
+$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('dock').classList.remove('hidden');$('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});render()
 }catch(e){key=null;$('lockmsg').textContent='密码不正确，或本机数据无法解密。请确认密码并使用原设备备份。'}}
 async function persist(){const cfg=read();cfg.items=await seal(items);localStorage.setItem('mt-v1',JSON.stringify(cfg))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -98,6 +148,11 @@ function resetEditor(){editingId=null;$('editorHeading').textContent='今日叩�
 function setMood(v){mood=v;[...$('moods').children].forEach(b=>b.classList.toggle('active',b.textContent===v))}
 $('moods').onclick=e=>{if(e.target.tagName==='BUTTON')setMood(e.target.textContent)};
 $('unlock').onclick=unlock;
+$('dock').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const target=$(b.dataset.go);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===b))};
+if('IntersectionObserver' in window){
+ const navObserver=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const btn=document.querySelector('.dock-item[data-go="'+visible.target.id+'"]');if(btn)document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===btn))},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
+ ['writeSection','growthSection','reviewSection','archiveSection','privacySection'].forEach(id=>{const el=$(id);if(el)navObserver.observe(el)});
+}
 function renderGrowth(){
  const now=new Date(),day0=new Date(now);day0.setHours(0,0,0,0);
  const goal=Math.max(1,Math.min(7,Number(localStorage.getItem('mt-weekly-goal')||3)));
