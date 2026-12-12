@@ -1,0 +1,1 @@
+const fs=require('node:fs');const html=fs.readFileSync('src/index.html','utf8');for(const s of ['PBKDF2','AES-GCM','加密保存','思考档案','导出加密备份'])if(!html.includes(s))throw Error('Missing '+s);console.log('MindTrace source smoke checks passed');
