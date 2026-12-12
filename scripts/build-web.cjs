@@ -1,0 +1,1 @@
+const fs=require('node:fs');const path=require('node:path');const src=path.join(__dirname,'..','src');const out=path.join(__dirname,'..','www');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.cpSync(src,out,{recursive:true});console.log('Web assets copied to www');
