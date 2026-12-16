@@ -2,102 +2,295 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f2eb"><title>知念 MindTrace</title>
+<meta name="theme-color" content="#f4f2ed"><title>知念 MindTrace</title>
 <style>
-:root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#282820;background:#f5f2eb}*{box-sizing:border-box}
-body{margin:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:760px;margin:auto}
-.top{padding:24px 4px 14px}.eyebrow{color:#8b7859;font-size:12px;letter-spacing:2px}.top h1{margin:6px 0;font-size:30px}.sub,.muted{color:#817b70;font-size:13px}
-.card{background:#fffdf8;border:1px solid #e8e1d5;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #4b39200a}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill,button{border:1px solid #d9d0c1;border-radius:999px;padding:9px 13px;background:#fffaf0;color:#514735;font:inherit}
-.pill.active,button.primary{background:#62543c;color:white;border-color:#62543c}button.danger{color:#9c4038;border-color:#e4c6c1}
-textarea,input,select{width:100%;border:1px solid #e1d9cc;border-radius:12px;padding:13px;background:#fffefa;font:inherit;margin:7px 0;color:#282820}
-textarea{min-height:145px;resize:vertical}.muted{font-size:12px}.entry{border-top:1px solid #eee7dc;padding:14px 0}
-.entry strong{display:block;font-size:16px}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;color:#4f4a41}
-.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.hidden{display:none}.stat{font-size:24px;font-weight:650}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.statbox{background:#f7f2e8;border-radius:12px;padding:12px}.statbox .muted{display:block}
-.small{padding:7px 11px;font-size:13px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.bottom{position:sticky;bottom:0;background:#f5f2eb;padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
-.bottom button{flex:1}.hint{background:#f7f2e8;border-radius:12px;padding:12px;color:#76694f;font-size:13px;line-height:1.6}
-.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin-top:12px}.heat i{display:block;aspect-ratio:1;border-radius:3px;background:#eee9df}.heat i[data-v="1"]{background:#d8c9a8}.heat i[data-v="2"]{background:#b49a69}.heat i[data-v="3"]{background:#806c49}.heat i[data-v="4"]{background:#4f4938}
-.review{background:#f7f2e8;border-radius:12px;padding:12px;margin-top:10px}.review article{padding:8px 0;border-bottom:1px solid #e6dece}.review article:last-child{border:0}
-@media print{body{max-width:none;background:white;padding:0}.top,#lock,.bottom,button,.actions,#editorHeading,#prompt,#moods,#category,#title,#body,#save,#export,#cancelEdit,#backup,#restore{display:none!important}.card{box-shadow:none;border:0;break-inside:avoid}.entry{break-inside:avoid}}
+:root{
+--paper:#f4f2ed;--ink:#24231f;--muted:#88847b;--line:#e9e5dc;
+--accent:#8a7350;--accent-soft:#f0e6d2;--tint:#f0e2c6;--tint2:#e6dbc4;
+--surface:rgba(255,254,250,.86);--solid:#fffdf9;
+--shadow-1:0 1px 1px rgba(57,49,34,.03),0 10px 28px rgba(57,49,34,.05);
+--shadow-2:0 18px 48px rgba(57,49,34,.12);
+--ease-ios:cubic-bezier(.32,.72,0,1);
+--ease-spring:cubic-bezier(.16,1,.3,1);
+--ease-out:cubic-bezier(.25,.46,.45,.94);
+--d1:.2s;--d2:.36s;--d3:.6s;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:22px;scroll-behavior:smooth;min-height:100%;
+background:radial-gradient(ellipse 120% 60% at 50% -10%,#fffdf7 0%,rgba(255,253,247,0) 62%),var(--paper)}
+body{margin:0;padding:env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom));max-width:760px;margin:auto;
+background:transparent;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color var(--d3) var(--ease-ios)}
+button,input,textarea,select{font:inherit;color:inherit}
 
-/* Calm, native-feeling motion */
-:root{scroll-behavior:smooth}
-body{ -webkit-tap-highlight-color:transparent; }
-.top{animation:mtFadeDown .72s cubic-bezier(.2,.75,.25,1) both}
-.top h1{letter-spacing:-1.2px;animation:mtTitle .9s cubic-bezier(.16,1,.3,1) both}
-.card{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .3s ease;transform:translateZ(0)}
-.card:focus-within{border-color:#cfc2a8;box-shadow:0 12px 32px #4b392012}
-button,.pill{cursor:pointer;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .25s ease,color .25s ease,box-shadow .25s ease,border-color .25s ease; -webkit-tap-highlight-color:transparent}
-button:active,.pill:active{transform:scale(.95)}
-button.primary{box-shadow:0 4px 12px #62543c25}
-button.primary:active{box-shadow:0 1px 4px #62543c20}
-input,textarea,select{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
-input:focus,textarea:focus,select:focus{outline:none;border-color:#a99570;box-shadow:0 0 0 4px #b49a6920;background:#fff}
-.pill.active{box-shadow:0 3px 10px #62543c20;transform:translateY(-1px)}
-.statbox{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s ease}
-.statbox:active{transform:scale(.97);background:#eee6d7}
-.entry{animation:mtEntry .42s cubic-bezier(.2,.75,.25,1) both}
-.entry:nth-child(2){animation-delay:.035s}.entry:nth-child(3){animation-delay:.07s}.entry:nth-child(4){animation-delay:.105s}
-.heat i{transition:transform .2s ease,filter .2s ease}
-.heat i:active{transform:scale(1.55);filter:brightness(1.12)}
-.hint{transition:background .3s ease,transform .3s ease}
-#app{animation:mtAppIn .65s cubic-bezier(.16,1,.3,1) both}
-#lock{animation:mtAppIn .65s cubic-bezier(.16,1,.3,1) both}
-@keyframes mtFadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes mtTitle{from{opacity:0;transform:translateY(9px);letter-spacing:2px}to{opacity:1;transform:translateY(0);letter-spacing:-1.2px}}
-@keyframes mtAppIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes mtEntry{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ================= 场景窗口：海滩 / 云海 / 森林 / 瀑布 / 星夜 ================= */
+.page-tint{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--accent-soft);
+opacity:.26;transition:background-color 1.1s var(--ease-ios)}
+.hero-med{position:relative;height:240px;border-radius:19px;overflow:hidden;background:#eae6dc;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);cursor:zoom-in;touch-action:pan-y;
+transition:border-radius .45s var(--ease-ios),height .45s var(--ease-ios)}
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;
+transition:opacity 1.05s var(--ease-ios)}
+.scene.on{opacity:1}
+.scene i{position:absolute;display:block}
+.hero-scrim{position:absolute;inset:0;pointer-events:none;z-index:4;
+background:linear-gradient(180deg,rgba(8,12,14,0) 38%,rgba(8,12,14,.12) 58%,rgba(8,12,14,.34) 80%,rgba(8,12,14,.56) 100%)}
+.hero-text{position:absolute;left:17px;right:17px;bottom:16px;color:#fff;z-index:5}
+.hero-text h3{margin:0;font-size:16px;font-weight:680;letter-spacing:-.3px;color:#fff;
+text-shadow:0 1px 10px rgba(0,0,0,.28)}
+.hero-text p{margin:5px 0 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.9);
+text-shadow:0 1px 8px rgba(0,0,0,.25)}
+#spaceSection{padding:12px}
+#spaceSection .space-row{margin:12px 2px 2px}
 
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;
+scale:1.045;transform:translate3d(var(--dx,0px),calc(var(--py,0px) + var(--dy,0px)),0);
+transition:scale 14s var(--ease-ios),transform var(--snap,0s) ease-out;will-change:scale,transform}
+.scene.on img{scale:1}
+.scene[data-scene=waterfall] img{object-position:center 38%}
+.scene[data-scene=night] img{object-position:center 50%}
+/* 场景切换时轻微的呼吸光感，增加层次 */
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+/* 动态层：让静止的照片“活”起来 */
+.scene::before{content:"";position:absolute;inset:-8%;pointer-events:none;z-index:2}
+.scene[data-scene=beach]::before{left:-45%;right:-45%;inset-block:38% 0;
+background:repeating-linear-gradient(96deg,rgba(255,255,255,.55) 0 2px,rgba(255,255,255,0) 2px 12px);
+filter:blur(2px);opacity:.2;mix-blend-mode:screen;animation:shineRun 6.5s linear infinite}
+.scene[data-scene=cloudsea]::before{inset:auto -35% 26% -35%;height:66%;
+background:radial-gradient(ellipse 60% 100% at 30% 62%,rgba(255,255,255,.55),rgba(255,255,255,0) 72%),
+radial-gradient(ellipse 52% 92% at 76% 40%,rgba(255,255,255,.42),rgba(255,255,255,0) 74%);
+filter:blur(18px);opacity:.5;animation:fogDrift 36s ease-in-out infinite alternate}
+.scene[data-scene=forest]::before{background:
+radial-gradient(ellipse 40% 62% at 38% 18%,rgba(255,248,206,.55),rgba(255,248,206,0) 72%),
+radial-gradient(ellipse 30% 52% at 70% 32%,rgba(255,246,198,.4),rgba(255,246,198,0) 74%);
+filter:blur(14px);mix-blend-mode:screen;animation:beamBreath 9s ease-in-out infinite alternate}
+.scene[data-scene=waterfall]::before{inset:auto -12% -10% -12%;height:62%;
+background:radial-gradient(ellipse 62% 100% at 50% 100%,rgba(255,255,255,.65),rgba(255,255,255,0) 74%);
+filter:blur(20px);animation:sprayRise 8.5s ease-in-out infinite alternate}
+.scene[data-scene=night]::before{background:
+radial-gradient(1.6px 1.6px at 24% 22%,rgba(255,255,255,.95),transparent),
+radial-gradient(1.4px 1.4px at 62% 16%,rgba(255,255,255,.85),transparent),
+radial-gradient(1.8px 1.8px at 78% 38%,rgba(255,255,255,.8),transparent),
+radial-gradient(1.4px 1.4px at 40% 44%,rgba(255,255,255,.7),transparent),
+radial-gradient(1.5px 1.5px at 12% 52%,rgba(255,255,255,.6),transparent);
+animation:starPulse 5.5s ease-in-out infinite alternate}
+@keyframes shineRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,0,0)}}
+@keyframes fogDrift{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(4%,0,0)}}
+@keyframes beamBreath{from{opacity:.32;transform:translate3d(0,0,0)}to{opacity:.8;transform:translate3d(7px,-5px,0)}}
+@keyframes sprayRise{from{opacity:.4;transform:translate3d(0,10px,0) scale(1)}to{opacity:.82;transform:translate3d(0,-9px,0) scale(1.07)}}
+@keyframes starPulse{from{opacity:.25}to{opacity:.85}}
 
-/* iOS-inspired visual system and floating navigation */
-:root{--paper:#f4f2ed;--ink:#24231f;--muted:#88847b;--accent:#76674d;--line:#e9e5dc;--surface:rgba(255,254,250,.88)}
-html{scroll-padding-top:22px}
-body{background:radial-gradient(ellipse at 50% -10%,#fffdf7 0%,var(--paper) 58%);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.top{padding:32px 8px 20px}
-.eyebrow{font-size:10px;font-weight:650;letter-spacing:2.6px;color:#9b8b6d}
-.top h1{font-size:36px;font-weight:720;letter-spacing:-1.8px;margin:8px 0 3px}
-.sub{font-size:13px;letter-spacing:.1px;color:#858075}
-.card{background:var(--surface);border:1px solid rgba(226,220,208,.82);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(57,49,34,.045),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+/* 沉浸：整屏只剩景与自己 */
+body.imm-lock{overflow:hidden}
+.hero-med.immersive{position:fixed;inset:0;width:100%;height:100dvh;border-radius:0;z-index:90;cursor:zoom-out;
+animation:immIn .55s var(--ease-ios);box-shadow:none}
+.hero-med.immersive .hero-scrim{background:linear-gradient(180deg,rgba(6,10,12,.36) 0%,rgba(6,10,12,0) 22%,
+rgba(6,10,12,.22) 50%,rgba(6,10,12,.9) 100%)}
+.hero-med.immersive .hero-text{left:26px;right:26px;bottom:calc(40px + env(safe-area-inset-bottom));
+animation:immText .7s var(--ease-ios) .12s both}
+.hero-med.immersive .hero-text h3{font-size:23px;letter-spacing:-.5px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.hero-med.immersive .hero-text p{font-size:14px;line-height:1.75;max-width:34em;color:rgba(255,255,255,.95);text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.hero-med.immersive .scene img{scale:1.02}
+@keyframes immIn{from{opacity:.55;transform:scale(.965);border-radius:22px}to{opacity:1;transform:scale(1)}}
+@keyframes immText{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.amb-btn{position:absolute;top:12px;right:12px;z-index:7;width:32px;height:32px;border-radius:50%;
+display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.5);
+background:rgba(20,26,28,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+color:#fff;opacity:.62;transition:opacity var(--d2),transform var(--d2) var(--ease-spring),background var(--d2)}
+.amb-btn:hover{opacity:1}
+.amb-btn.on{opacity:1;background:rgba(255,255,255,.9);color:#2f3934;transform:scale(1.04)}
+.amb-btn svg{width:17px;height:17px;display:block}
+.imm-hint{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
+color:rgba(255,255,255,.75);font-size:11px;letter-spacing:.6px;opacity:0;pointer-events:none;z-index:6}
+.hero-med.immersive .imm-hint{animation:hintFade 3.4s var(--ease-ios) both}
+@keyframes hintFade{0%{opacity:0}18%{opacity:.9}70%{opacity:.9}100%{opacity:0}}
+
+/* ================= 顶部 ================= */
+.top{padding:34px 6px 18px}
+.eyebrow{font-size:10px;font-weight:650;letter-spacing:2.6px;color:#9b8b6d;animation:fadeDown .7s var(--ease-ios) both}
+.top h1{font-size:37px;font-weight:720;letter-spacing:-1.8px;margin:8px 0 3px;
+animation:titleIn 1s var(--ease-spring) .06s both}
+.sub{font-size:13px;color:#858075;letter-spacing:.1px;animation:fadeDown .7s var(--ease-ios) .14s both}
+.muted{color:var(--muted);font-size:12px}
+
+/* ================= 卡片 ================= */
+.card{background:var(--surface);border:1px solid rgba(226,220,208,.85);border-radius:24px;padding:20px;margin:14px 0;
+box-shadow:var(--shadow-1),inset 0 1px 0 rgba(255,255,255,.8);
+backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+transition:transform var(--d3) var(--ease-spring),opacity var(--d3) var(--ease-ios),
+box-shadow var(--d2) var(--ease-ios),border-color var(--d2)}
 .card h3{font-size:17px;letter-spacing:-.35px;font-weight:680;margin:0 0 14px}
+.card:focus-within{border-color:#d9cdb4;box-shadow:0 12px 34px rgba(57,49,34,.075),inset 0 1px 0 #fff}
+/* 滚动进入视口时分层浮现（iOS 内容渐显） */
+.card.reveal{opacity:0;transform:translate3d(0,16px,0) scale(.992)}
+.card.reveal.in{opacity:1;transform:none}
+.saved{animation:savedPulse .62s var(--ease-spring)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topline h3{margin:0}
-label.muted{display:block;margin-top:15px;font-size:11px;font-weight:650;letter-spacing:.5px;color:#817968}
-.hint{border:1px solid #eee8dc;background:linear-gradient(135deg,#f8f4eb,#f4efe4);border-radius:17px;padding:15px;color:#74664d}
-textarea,input,select{border-radius:15px;border-color:#e7e2d9;background:rgba(255,255,255,.8);padding:14px;font-size:14px}
-textarea{min-height:158px;line-height:1.65}
-button,.pill{border-radius:14px;border-color:#e5dfd4;background:#faf8f2;color:#5e574b;font-size:13px;font-weight:570;padding:10px 14px}
-button.primary{background:linear-gradient(135deg,#78694f,#5f543f);border-color:transparent;color:#fff}
-#save{min-width:112px}
-#voice{background:#f1eee7;border-color:transparent}
-#export,#pdf{background:transparent}
-.pill{border-radius:999px;padding:8px 13px}
-.pill.active{background:#655a45;color:white;border-color:#655a45}
-.stats{gap:9px}
-.statbox{background:linear-gradient(145deg,#f7f4ec,#f0ece2);border:1px solid #eee8dc;border-radius:17px;padding:14px 12px}
-.stat{font-size:26px;letter-spacing:-1px;font-weight:720;color:#4c463a}
-.statbox .muted{font-size:10px;margin-top:3px}
-.entry{padding:17px 0;border-color:#eeeae2}
-.entry strong{font-size:15px;letter-spacing:-.2px}
-.entry p{font-size:13px;line-height:1.65;color:#69645b}
-.actions button{border-radius:12px}
-.heat{gap:4px}
-.heat i{border-radius:4px}
-.review{border:1px solid #eee8dc;background:#f8f5ee;border-radius:17px;padding:14px}
-.dock{position:fixed;z-index:20;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 7px 7px;border-radius:24px;border:1px solid rgba(255,255,255,.82);background:rgba(250,249,245,.84);box-shadow:0 10px 36px rgba(40,35,25,.14),inset 0 1px 0 white;backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5)}
-.dock-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;border-radius:16px;padding:7px 2px;color:#928c80;font-size:10px;font-weight:580}
-.dock-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dock-item.active{background:#eee9df;color:#62563f}
-.dock-item:active{transform:scale(.92)}
-#privacySection{margin-bottom:18px}
-@media(min-width:650px){body{padding-left:22px;padding-right:22px}.card{padding:24px}.dock{bottom:18px}}
-@media print{.dock{display:none!important}body{padding-bottom:0}}
 
+/* ================= 表单 ================= */
+label.muted{display:block;margin-top:15px;font-size:11px;font-weight:650;letter-spacing:.5px;color:#817968}
+input,textarea,select{width:100%;border:1px solid #e7e2d9;border-radius:15px;padding:14px;background:rgba(255,255,255,.8);
+margin:7px 0;transition:border-color var(--d2) var(--ease-ios),box-shadow var(--d2) var(--ease-ios),
+background var(--d2),transform var(--d2) var(--ease-ios)}
+textarea{min-height:158px;resize:vertical;line-height:1.65;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#c3ad84;background:#fff;
+box-shadow:0 0 0 4px rgba(118,103,77,.12);transform:translateY(-1px)}
+#title{font-size:15px;font-weight:600;letter-spacing:-.2px}
+
+/* ================= 按钮 ================= */
+button,.pill{border:1px solid #e5dfd4;border-radius:14px;background:#faf8f2;color:#5e574b;font-size:13px;
+font-weight:570;padding:10px 14px;cursor:pointer;
+transition:transform var(--d1) var(--ease-ios),background var(--d2) var(--ease-ios),
+color var(--d2),box-shadow var(--d2) var(--ease-ios),border-color var(--d2);will-change:transform}
+button:active{transform:scale(.955)}
+button.primary{background-color:var(--accent);border-color:transparent;color:#fff;
+box-shadow:0 8px 20px rgba(95,84,63,.26),inset 0 1px 0 rgba(255,255,255,.18);
+transition:background-color .55s var(--ease-ios),transform var(--d1) var(--ease-ios),box-shadow var(--d2) var(--ease-ios)}
+button.primary:active{box-shadow:0 2px 8px rgba(95,84,63,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+button.danger{color:#9c4038;border-color:#ecd3cf}
+button.danger:active{background:#fdf1ef}
+#save{min-width:118px;font-weight:680;letter-spacing:.2px}
+#voice{background:#f2efe8;border-color:transparent}
+#export,#pdf{background:transparent}
+.small{padding:7px 11px;font-size:12.5px;border-radius:11px}
+.pill{border-radius:999px;padding:8px 13px}
+.pill.active{background-color:var(--accent);color:#fff;border-color:transparent;
+box-shadow:0 4px 12px rgba(95,84,63,.22);transform:translateY(-1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.actions{display:flex;gap:6px;margin-top:10px}
+.actions button{flex:1;min-width:0;padding:7px 6px;font-size:12px;white-space:nowrap}
+
+/* ================= 反思空间 ================= */
+.space-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.space-row::-webkit-scrollbar{display:none}
+.space-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 15px;
+background:#faf8f2;border:1px solid #e7e1d6;color:#6f6759;font-size:13px;font-weight:560;scroll-snap-align:start;
+transition:background-color .55s var(--ease-ios),color .4s var(--ease-ios),
+border-color .4s var(--ease-ios),transform var(--d1) var(--ease-ios),box-shadow .4s var(--ease-ios)}
+.space-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--c,#b8934f);
+transition:background-color .4s var(--ease-ios),transform var(--d2) var(--ease-spring)}
+.space-chip.active{background-color:var(--accent);color:#fff;border-color:transparent;
+box-shadow:0 6px 16px rgba(70,60,42,.22)}
+.space-chip.active .dot{background:#fff;opacity:.92;transform:scale(1.15)}
+.space-desc{font-size:12.5px;line-height:1.7;color:#7a7264;margin:4px 0 0;min-height:42px}
+.space-name{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;letter-spacing:.3px;
+color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;
+transition:background-color .55s var(--ease-ios),color .4s var(--ease-ios)}
+
+/* ================= 提示条 ================= */
+.hint{border:1px solid #eee8dc;background:linear-gradient(135deg,#f9f5ec,#f3eee2);border-radius:17px;padding:15px;
+color:#74664d;font-size:13px;line-height:1.65;transition:background var(--d3),transform var(--d3) var(--ease-spring)}
+
+/* ================= 统计 ================= */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.statbox{background:linear-gradient(150deg,#f8f5ed,#f0ece2);border:1px solid #eee8dc;border-radius:17px;padding:14px 12px;
+transition:transform var(--d3) var(--ease-spring),background var(--d3)}
+.statbox:active{transform:scale(.97);background:#eee6d7}
+.stat{font-size:26px;letter-spacing:-1px;font-weight:720;color:#4c463a;font-variant-numeric:tabular-nums;display:block}
+.statbox .muted{font-size:10px;margin-top:3px;display:block;letter-spacing:.3px}
+
+/* ================= 热力图 ================= */
+.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin-top:14px}
+.heat i{display:block;aspect-ratio:1;border-radius:2.5px;background:#eae4d8;
+transition:transform var(--d2) var(--ease-spring),filter var(--d2),background var(--d3) var(--ease-ios)}
+.heat i[data-v="1"]{background:#dcccaa}
+.heat i[data-v="2"]{background:#b89e6c}
+.heat i[data-v="3"]{background:#84704b}
+.heat i[data-v="4"]{background:#4f4938}
+.heat.anim i{animation:cellIn .5s var(--ease-ios) both}
+.heat i:active{transform:scale(1.6);filter:brightness(1.14)}
+
+/* ================= 记录条目 ================= */
+.entry{border-top:1px solid #eeeae2;padding:17px 0;animation:entryIn .42s var(--ease-ios) both}
+.entry:nth-child(2){animation-delay:.03s}
+.entry:nth-child(3){animation-delay:.06s}
+.entry:nth-child(4){animation-delay:.09s}
+.entry:nth-child(5){animation-delay:.12s}
+.entry strong{display:block;font-size:15px;letter-spacing:-.2px}
+.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;color:#69645b;font-size:13px;line-height:1.65}
+.review{background:#f8f5ee;border:1px solid #eee8dc;border-radius:17px;padding:14px;margin-top:10px}
+.review article{padding:9px 0;border-bottom:1px solid #e8e1d2;animation:entryIn .4s var(--ease-ios) both}
+.review article:last-child{border:0}
+.detail-enter{animation:detailIn .42s var(--ease-spring) both}
+
+/* ================= 锁屏 ================= */
+#lock{text-align:left}
+#lock h3{font-size:19px;letter-spacing:-.5px}
+#lock .primary{width:100%;margin-top:6px}
+.hidden{display:none!important}
+
+/* ================= 底部 Dock ================= */
+.dock{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
+width:min(520px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);padding:7px 7px 6px;
+border-radius:24px;border:1px solid rgba(255,255,255,.82);background:rgba(250,249,245,.9);
+box-shadow:0 12px 38px rgba(40,35,25,.15),inset 0 1px 0 #fff;
+backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+animation:dockIn .85s var(--ease-spring) .12s both}
+.dock-ind{position:absolute;top:7px;bottom:6px;left:0;width:0;border-radius:18px;background:rgba(38,34,25,.06);
+transition:transform var(--d2) var(--ease-ios),width var(--d2) var(--ease-ios);pointer-events:none}
+.dock-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+border:0;background:transparent;border-radius:16px;padding:7px 2px;color:#928c80;font-size:10px;font-weight:580;
+transition:color var(--d2) var(--ease-ios),transform var(--d1) var(--ease-ios)}
+.dock-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+transition:transform var(--d2) var(--ease-spring)}
+.dock-item:active{transform:scale(.9)}
+.dock-item.active{color:#5f5340;font-weight:700}
+.dock-item.active svg{transform:translateY(-1.5px) scale(1.1)}
+
+/* ================= 关键帧 ================= */
+@keyframes fadeDown{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@keyframes titleIn{from{opacity:0;transform:translate3d(0,9px,0);letter-spacing:2px}to{opacity:1;transform:none;letter-spacing:-1.8px}}
+@keyframes dockIn{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.95)}
+to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes entryIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes detailIn{from{opacity:0;transform:translate3d(0,-6px,0) scale(.99)}to{opacity:1;transform:none}}
+@keyframes cellIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes savedPulse{0%{transform:scale(1);box-shadow:0 8px 28px rgba(57,49,34,.045)}
+45%{transform:scale(1.008);box-shadow:0 16px 40px rgba(95,84,63,.12)}
+100%{transform:scale(1);box-shadow:0 8px 28px rgba(57,49,34,.045)}}
+@keyframes lockOut{to{opacity:0;transform:translate3d(0,-8px,0) scale(.98)}}
+@keyframes appIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+
+@media(min-width:650px){body{padding-left:22px;padding-right:22px}.card{padding:24px}.dock{bottom:18px}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.card.reveal{opacity:1;transform:none}
+}
+@media print{
+body{max-width:none;background:white;padding:0}
+.top,#lock,.dock,button,.actions,#editorHeading,#prompt,#moods,#category,#title,#body,#save,#export,#pdf,#voice,
+#cancelEdit,#backup,#restore,#search,.page-tint,.hero-med{display:none!important}
+.card{box-shadow:none;border:0;break-inside:avoid;opacity:1!important;transform:none!important;backdrop-filter:none}
+.entry,.review article{break-inside:avoid;animation:none!important;opacity:1!important}
+}
 </style></head>
 <body>
+<div class="page-tint"></div>
 <header class="top"><div class="eyebrow">MINDTRACE · 私密思考日记</div><h1>知念</h1><div class="sub">记录真实思考，让每一次反省都留下痕迹。</div></header>
+
 <section id="lock" class="card"><h3>开启你的私人空间</h3><p class="muted">首次设置本地密码。内容使用设备本地加密保存，不会自动上传。</p><input id="pass" type="password" autocomplete="current-password" placeholder="设置或输入至少 6 位密码"><button class="primary" id="unlock">进入知念</button><p id="lockmsg" class="muted" role="status"></p></section>
+
 <main id="app" class="hidden">
+<section class="card" id="spaceSection">
+<div class="hero-med">
+<div class="scene on" data-scene="beach"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JtvSbfgvZo2L6BxxO7YcIox6ndf" alt="黄昏海滩" loading="eager" decoding="async"></div>
+<div class="scene" data-scene="cloudsea"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WalYbeYUAoqGoCxedKLcKt4hngb" alt="华山日出云海" loading="eager" decoding="async"></div>
+<div class="scene" data-scene="forest"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YSJZbJ1TWos8tRx8B6TcFLQEnHR" alt="松林晨雾光束" loading="eager" decoding="async"></div>
+<div class="scene" data-scene="waterfall"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nj3IbD8uioCy5axpBArcDw2fneh" alt="斯科加瀑布水墙" loading="eager" decoding="async"></div>
+<div class="scene" data-scene="night"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGZhb5oLDo94KIxmOzecyRhDnGb" alt="湖上银河拱桥与霞光" loading="eager" decoding="async"></div>
+<button class="amb-btn" id="ambBtn" type="button" aria-label="环境音" title="环境音">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<path d="M4 9v6"/><path d="M8.5 6.5v11"/><path d="M13 4v16"/><path d="M17.5 7.5v9"/><path d="M21 10v4"/></svg></button>
+<div class="hero-scrim"></div>
+<div class="hero-text"><h3 id="spaceNow">海滩 · 潮汐</h3><p id="spaceDesc">浪一遍遍推上来又退回去，什么都不带走，也什么都留不下。</p></div>
+<div class="imm-hint">轻点画面退出 · 可左右轻拖</div>
+</div>
+<div class="space-row" id="spaceRow"></div>
+</section>
 <section class="card" id="writeSection">
 <div class="topline"><div><div class="muted" id="today"></div><h3 id="editorHeading">今日叩问</h3></div><button class="small" id="cancelEdit" hidden>取消编辑</button></div>
 <div class="hint" id="prompt">今天，什么事情真正值得你投入时间？</div>
@@ -105,7 +298,8 @@ button.primary{background:linear-gradient(135deg,#78694f,#5f543f);border-color:t
 <label class="muted" for="category">思考主题</label><select id="category"><option>自我认知</option><option>职场决策</option><option>财务极简</option><option>亲密关系</option><option>生活感悟</option><option>其他</option></select>
 <input id="title" maxlength="120" placeholder="一句话核心结论"><input id="tags" maxlength="160" placeholder="自定义标签，用逗号分隔"><textarea id="body" placeholder="写下今天的思考、困惑与收获……"></textarea>
 <div class="row"><button id="voice" type="button">🎙 语音输入</button><span class="muted" id="voiceStatus">支持的浏览器可直接语音转文字</span></div>
-<div class="row"><button class="primary" id="save">加密保存</button><button id="export">导出 Markdown</button><button id="pdf">导出 PDF</button></div><p class="muted" id="status" role="status">内容仅保存在本设备的本地存储中。</p>
+<div class="row" style="margin-top:6px"><button class="primary" id="save" style="flex:1">加密保存</button></div>
+<div class="row"><button id="export" style="flex:1">导出 Markdown</button><button id="pdf" style="flex:1">导出 PDF</button></div><p class="muted" id="status" role="status">内容仅保存在本设备的本地存储中。</p>
 </section>
 <section class="card" id="growthSection"><h3>成长概览</h3><div class="stats"><div class="statbox"><span class="stat" id="count">0</span><span class="muted">篇记录</span></div><div class="statbox"><span class="stat" id="days">0</span><span class="muted">记录天数</span></div><div class="statbox"><span class="stat" id="streak">0</span><span class="muted">连续记录</span></div></div></section>
 <section class="card" id="heatSection"><h3>年度成长热力图</h3><p class="muted">过去 364 天的思考记录分布</p><div id="heatmap" class="heat"></div><p class="muted" id="heatSummary"></p></section>
@@ -114,16 +308,183 @@ button.primary{background:linear-gradient(135deg,#78694f,#5f543f);border-color:t
 <section class="card" id="archiveSection"><div class="topline"><h3>思考档案</h3><span class="muted" id="resultCount">0 条</span></div><input id="search" type="search" placeholder="搜索标题、正文、心境或主题"><div class="row" id="filters"><button class="pill active small" data-filter="全部">全部</button><button class="pill small" data-filter="自我认知">自我认知</button><button class="pill small" data-filter="职场决策">职场决策</button><button class="pill small" data-filter="财务极简">财务极简</button><button class="pill small" data-filter="亲密关系">亲密关系</button><button class="pill small" data-filter="收藏">★ 收藏</button><button class="pill small" data-filter="回收站">回收站</button></div><div id="detailPanel" class="review hidden"></div><div id="records"></div></section>
 <section class="card" id="privacySection"><h3>数据与隐私</h3><p class="muted">记录使用 PBKDF2 派生密钥与 AES-GCM 加密后保存在本机。忘记密码将无法恢复内容。建议定期导出加密备份，并妥善保管密码。</p><div class="row"><button id="backup">导出加密备份</button><button id="restore">恢复加密备份</button><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></div><p class="muted" id="backupStatus"></p><p class="muted">当前版本不含账号、云同步、公开广场或支付功能。卸载应用或清除应用数据前，请先备份。</p></section>
 </main>
-<nav id="dock" class="dock hidden" aria-label="主导航">
+
+<nav id="dock" class="dock hidden" aria-label="主导航"><span class="dock-ind" id="dockInd"></span>
 <button class="dock-item active" data-go="writeSection" aria-label="记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>记录</span></button>
 <button class="dock-item" data-go="growthSection" aria-label="成长"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg><span>成长</span></button>
 <button class="dock-item" data-go="reviewSection" aria-label="回顾"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>回顾</span></button>
 <button class="dock-item" data-go="archiveSection" aria-label="档案"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>档案</span></button>
 <button class="dock-item" data-go="privacySection" aria-label="隐私"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>隐私</span></button>
 </nav>
+
 <script>
-const $=id=>document.getElementById(id);let key=null,items=[],mood='平静',editingId=null,activeFilter='全部';
-const prompts=['今天，什么事情真正值得你投入时间？','我今天做出的哪个选择，最接近真实的自己？','今天我在回避什么？回避的原因是什么？','哪件事值得放下，不再消耗我的精力？','如果重来一次，我会怎样处理今天最重要的时刻？','今天有什么小事让我感到平静或满足？','我是否把别人的期待误当成自己的目标？','今天学到的最重要一件事是什么？','我在哪个瞬间表现出了勇气？','有什么问题需要我停止拖延，开始行动？','今天我的时间花在了真正重要的事情上吗？','我应该感谢谁？又该向谁表达歉意？','有什么担忧是事实，什么只是我的想象？','今天我如何照顾了自己的身心？'];function dailyPrompt(){const d=new Date();const n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);return prompts[((n%prompts.length)+prompts.length)%prompts.length]}function activeItems(){return items.filter(x=>!x.deletedAt)}
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let key=null,items=[],mood='平静',editingId=null,activeFilter='全部',firstRender=true,heatAnimated=false;
+const SPACES={
+beach:{name:'海滩 · 潮汐',accent:'#b0865a',soft:'#f7e8d4',category:'生活感悟',
+desc:'浪一遍遍推上来又退回去，什么都不带走，也什么都留不下。',
+moods:['松弛','开阔','平静','烦躁','空落'],
+prompts:['今天反复推上来又退下去的，是什么？','退潮之后，沙滩上留下了什么？','有什么是我一直攥着、怕被冲走的？','如果把自己交给潮汐，我最想放下哪一件？']},
+cloudsea:{name:'云海 · 破晓',accent:'#7d849e',soft:'#e7e6ef',category:'自我认知',
+desc:'站得比云高一点，那些压着你的东西会重新显出比例。',
+moods:['开阔','轻盈','笃定','茫然','疲惫'],
+prompts:['把这件事放到云层之上看，它还有多大？','有什么我以为是一座山，其实只是云？','天还没亮，我现在能做的第一件事是什么？','此刻我最想从高处看清的是什么？']},
+forest:{name:'森林 · 光隙',accent:'#5c7350',soft:'#e4ead9',category:'自我认知',
+desc:'林子里没有一条路是直的，光只从缝隙里漏下来。',
+moods:['沉静','通透','笃定','困惑','疲惫'],
+prompts:['今天的光，是从哪一道缝隙里进来的？','我是不是一直站在树影里，等光来找我？','哪条路是我想走、却一直没走的？','林子里太安静时，我最先听见什么？']},
+waterfall:{name:'瀑布 · 深潭',accent:'#4c7180',soft:'#dfeaee',category:'生活感悟',
+desc:'水砸下来的时候很吵，落进潭里之后，就什么都听不见了。',
+moods:['平静','释然','压抑','疲惫','清醒'],
+prompts:['什么一直在往下落，落到底反而安静了？','我此刻的水声，是砸在石头上，还是落进潭里？','哪件事我一直在硬撑，其实可以顺势落下？','潭底的安静里，藏着什么答案？']},
+night:{name:'星夜 · 独处',accent:'#555a72',soft:'#e4e5ee',category:'自我认知',
+desc:'关掉外界的声音，只和那个很少被问到的自己待一会儿。',
+moods:['安静','空茫','想念','和解','通透'],
+prompts:['如果没人会看到，我现在最想说什么？','我最近在假装没事的是哪件事？','什么东西曾经很重要，现在却悄悄丢了？','此刻的安静里，藏着什么声音？']}};
+const LEGACY={morning:'晨间觉察',emotion:'情绪安放',decision:'决策复盘',relation:'关系照见',solitude:'深度独处'};
+let currentSpace=localStorage.getItem('mt-space')||'beach';
+function spaceOf(id){return SPACES[id]||SPACES.beach}
+function dailyPrompt(sp){
+  const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  const list=sp.prompts;
+  return list[((n%list.length)+list.length)%list.length];
+}
+function spaceLabel(id){return id?(SPACES[id]?SPACES[id].name:(LEGACY[id]||'')):''}
+function buildSpaces(){
+  $('spaceRow').innerHTML=Object.keys(SPACES).map(k=>{
+    const s=SPACES[k];
+    return '<button class="space-chip'+(k===currentSpace?' active':'')+'" data-space="'+k+'" style="--c:'+s.accent+'"><span class="dot"></span><span>'+s.name+'</span></button>';
+  }).join('');
+}
+function updateSpaceDesc(){
+  const s=spaceOf(currentSpace);
+  const n=activeItems().filter(x=>x.space===currentSpace).length;
+  $('spaceDesc').textContent=s.desc;
+  $('spaceNow').textContent=s.name+(key?' · '+n+' 篇':'');
+}
+function applySpace(id,fromUser){
+  currentSpace=SPACES[id]?id:'beach';
+  const s=spaceOf(currentSpace),r=document.documentElement;
+  r.style.setProperty('--accent',s.accent);
+  r.style.setProperty('--accent-soft',s.soft);
+  document.querySelectorAll('.scene').forEach(el=>el.classList.toggle('on',el.dataset.scene===currentSpace));
+  document.querySelectorAll('.space-chip').forEach(c=>c.classList.toggle('active',c.dataset.space===currentSpace));
+  $('spaceNow').textContent=s.name;
+  $('prompt').textContent=dailyPrompt(s);
+  $('moods').innerHTML=s.moods.map((m,i)=>'<button class="pill'+(i===0?' active':'')+'" type="button">'+m+'</button>').join('');
+  mood=s.moods[0];
+  if(!editingId)$('category').value=s.category;
+  if(fromUser&&!reduce){
+    const p=$('prompt');p.classList.remove('detail-enter');void p.offsetWidth;p.classList.add('detail-enter');
+    const d=$('spaceDesc');d.classList.remove('detail-enter');void d.offsetWidth;d.classList.add('detail-enter');
+  }
+  localStorage.setItem('mt-space',currentSpace);
+  updateSpaceDesc();
+  document.dispatchEvent(new CustomEvent('space-changed',{detail:currentSpace}));
+}
+/* ===== 环境音：按空间切换的自然白噪（纯合成，可关） ===== */
+(function(){
+  const btn=$('ambBtn');if(!btn)return;
+  const AMB={beach:{f:430,q:.7,g:.17},cloudsea:{f:280,q:.6,g:.12},
+             forest:{f:950,q:.5,g:.1},waterfall:{f:1250,q:.8,g:.19},night:{f:210,q:.6,g:.1}};
+  let ac=null,src=null,flt=null,vol=null,lfo=null,on=false;
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(!ac){
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      ac=new AC();
+      const len=Math.floor(ac.sampleRate*2),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*.6;
+      src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+      flt=ac.createBiquadFilter();flt.type='lowpass';flt.Q.value=.7;
+      vol=ac.createGain();vol.gain.value=0;
+      lfo=ac.createOscillator();lfo.frequency.value=.085;
+      const lg=ac.createGain();lg.gain.value=.05;
+      lfo.connect(lg);lg.connect(vol.gain);
+      src.connect(flt);flt.connect(vol);vol.connect(ac.destination);
+      src.start();lfo.start();
+    }
+    if(ac.state==='suspended')ac.resume();
+    on=!on;btn.classList.toggle('on',on);
+    if(on)apply(.8);else vol.gain.setTargetAtTime(0,ac.currentTime,.4);
+  });
+  function apply(tc){
+    if(!ac)return;
+    const a=AMB[currentSpace]||AMB.beach,now=ac.currentTime,cs=Math.max(.3,tc||.8);
+    flt.frequency.setTargetAtTime(a.f,now,cs);
+    flt.Q.setTargetAtTime(a.q,now,cs);
+    if(on)vol.gain.setTargetAtTime(a.g,now,cs);
+  }
+  document.addEventListener('space-changed',e=>{const id=e.detail;
+    if(!ac||!on)return;
+    const a=AMB[id]||AMB.beach,now=ac.currentTime;
+    flt.frequency.setTargetAtTime(a.f,now,.5);
+    vol.gain.setTargetAtTime(a.g,now,.5);
+  });
+})();
+/* ===== 景深感：滚动视差 · 轻拖 · 沉浸 ===== */
+(function(){
+  const med=document.querySelector('.hero-med');if(!med)return;
+  const medImgs=()=>[...med.querySelectorAll('.scene img')];
+  let ticking=false;
+  function par(){
+    ticking=false;
+    const r=med.getBoundingClientRect();
+    if(!r.height)return;
+    const c=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    const p=Math.max(-1,Math.min(1,c));
+    medImgs().forEach(im=>im.style.setProperty('--py',(p*-14).toFixed(1)+'px'));
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});
+  addEventListener('resize',par,{passive:true});
+  par();
+
+  /* 手指/鼠标轻拖，画面随之微移，松手回弹 */
+  let dragging=false,sx=0,sy=0,moved=0;
+  const snap=v=>med.style.setProperty('--snap',v);
+  med.addEventListener('pointerdown',e=>{
+    if(med.classList.contains('immersive'))return;
+    dragging=true;moved=0;sx=e.clientX;sy=e.clientY;snap('0s');
+  });
+  med.addEventListener('pointermove',e=>{
+    if(!dragging||med.classList.contains('immersive'))return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+    const cx=Math.max(-15,Math.min(15,dx*.32)),cy=Math.max(-11,Math.min(11,dy*.26));
+    medImgs().forEach(im=>{
+      im.style.setProperty('--dx',cx.toFixed(1)+'px');
+      im.style.setProperty('--dy',cy.toFixed(1)+'px');
+    });
+  });
+  function settle(){
+    if(!dragging)return;
+    dragging=false;snap('.6s');
+    medImgs().forEach(im=>{im.style.setProperty('--dx','0px');im.style.setProperty('--dy','0px')});
+    setTimeout(()=>snap('0s'),640);
+  }
+  med.addEventListener('pointerup',settle);
+  med.addEventListener('pointercancel',settle);
+  med.addEventListener('pointerleave',settle);
+
+  /* 轻点进入全屏沉浸，再点退出 */
+  const home={parent:med.parentNode,next:med.nextSibling};
+  function setImm(on){
+    if(on){if(med.parentNode!==document.body)document.body.appendChild(med)}
+    else if(med.parentNode===document.body)home.parent.insertBefore(med,home.next);
+    med.classList.toggle('immersive',on);
+    document.body.classList.toggle('imm-lock',on);
+    if(on)par();
+  }
+  med.addEventListener('click',()=>{
+    if(moved>10){moved=0;return}
+    setImm(!med.classList.contains('immersive'));
+  });
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&med.classList.contains('immersive'))setImm(false);
+  });
+})();
+function activeItems(){return items.filter(x=>!x.deletedAt)}
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -131,72 +492,282 @@ async function derive(p,s){const m=await crypto.subtle.importKey('raw',enc.encod
 async function seal(v){const iv=crypto.getRandomValues(new Uint8Array(12));const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(v)));return{iv:b64(iv),data:b64(data)}}
 async function open(v){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(v.iv)},key,un64(v.data))))}
 function read(){return JSON.parse(localStorage.getItem('mt-v1')||'null')}
-async function unlock(){const p=$('pass').value;if(p.length<6){$('lockmsg').textContent='密码至少需要 6 位。';return}
-try{let cfg=read();if(!cfg){const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);const check=await seal({ok:'mindtrace'});localStorage.setItem('mt-v1',JSON.stringify({salt:b64(salt),check,items:await seal([])}));cfg=read()}
-else{key=await derive(p,un64(cfg.salt));const v=await open(cfg.check);if(v.ok!=='mindtrace')throw Error('bad')}
-items=cfg.items?await open(cfg.items):[];if(!Array.isArray(items))throw Error('data');items=items.map(x=>({...x,favorite:!!x.favorite,tags:Array.isArray(x.tags)?x.tags:[],deletedAt:x.deletedAt||null}));$('prompt').textContent=dailyPrompt();
-$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('dock').classList.remove('hidden');$('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});render()
-}catch(e){key=null;$('lockmsg').textContent='密码不正确，或本机数据无法解密。请确认密码并使用原设备备份。'}}
+
+/* ========== 动效辅助 ========== */
+function revealAll(){
+  if(reduce)return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{rootMargin:'-6% 0px -10% 0px',threshold:.05});
+  document.querySelectorAll('#app .card').forEach((c,i)=>{
+    c.classList.add('reveal');
+    c.style.transitionDelay=Math.min(i,6)*45+'ms';
+    io.observe(c);
+    setTimeout(()=>c.classList.add('in'),900+i*60);
+  });
+}
+function countUp(el,to){
+  if(!el)return;
+  if(reduce){el.textContent=to;return}
+  const from=Number(el.dataset.cur||0),dur=680,start=performance.now();
+  el.dataset.cur=to;
+  if(from===to){el.textContent=to;return}
+  function tick(t){
+    const p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(p<1)requestAnimationFrame(tick);else el.textContent=to;
+  }
+  requestAnimationFrame(tick);
+}
+function moveDock(el){
+  const ind=$('dockInd'),dock=$('dock');
+  if(!ind||!el||!dock)return;
+  const a=el.getBoundingClientRect(),b=dock.getBoundingClientRect();
+  ind.style.width=a.width+'px';
+  ind.style.transform='translateX('+(a.left-b.left-dock.clientLeft)+'px)';
+}
+function syncDock(){const b=document.querySelector('.dock-item.active');if(b)moveDock(b)}
+
+/* ========== 解锁 ========== */
+async function unlock(){
+  const p=$('pass').value;
+  if(p.length<6){$('lockmsg').textContent='密码至少需要 6 位。';return}
+  try{
+    let cfg=read();
+    if(!cfg){
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      key=await derive(p,salt);
+      const check=await seal({ok:'mindtrace'});
+      localStorage.setItem('mt-v1',JSON.stringify({salt:b64(salt),check,items:await seal([])}));
+      cfg=read();
+    }else{
+      key=await derive(p,un64(cfg.salt));
+      const v=await open(cfg.check);
+      if(v.ok!=='mindtrace')throw Error('bad');
+    }
+    items=cfg.items?await open(cfg.items):[];
+    if(!Array.isArray(items))throw Error('data');
+    items=items.map(x=>({...x,favorite:!!x.favorite,tags:Array.isArray(x.tags)?x.tags:[],deletedAt:x.deletedAt||null}));
+    buildSpaces();applySpace(currentSpace,false);
+    // 锁屏退场 → 主界面入场
+    if(reduce){$('lock').classList.add('hidden')}
+    else{
+      $('lock').style.animation='lockOut .34s var(--ease-ios) forwards';
+      setTimeout(()=>$('lock').classList.add('hidden'),300);
+    }
+    $('app').classList.remove('hidden');
+    if(!reduce)$('app').style.animation='appIn .62s var(--ease-spring) both';
+    $('dock').classList.remove('hidden');
+    $('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+    render();
+    firstRender=false;
+    revealAll();
+    requestAnimationFrame(syncDock);
+  }catch(e){key=null;$('lockmsg').textContent='密码不正确，或本机数据无法解密。请确认密码并使用原设备备份。'}
+}
 async function persist(){const cfg=read();cfg.items=await seal(items);localStorage.setItem('mt-v1',JSON.stringify(cfg))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dateKey(d){const x=new Date(d);return isNaN(x)?'':x.toISOString().slice(0,10)}
-function render(){renderGrowth();const q=$('search').value.trim().toLowerCase();const pool=activeFilter==='回收站'?items.filter(x=>x.deletedAt):activeFilter==='收藏'?activeItems().filter(x=>x.favorite):activeItems();const filtered=pool.filter(x=>(['全部','收藏','回收站'].includes(activeFilter)||(x.category||'自我认知')===activeFilter)&&(!q||[x.title,x.body,x.mood,x.category,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))).slice().sort((a,b)=>b.id-a.id);
-$('count').textContent=activeItems().length;$('resultCount').textContent=filtered.length+' 条';$('records').innerHTML=filtered.map(x=>'<article class="entry"><strong>'+esc(x.title||'未命名记录')+(x.favorite?'　★':'')+'</strong><div class="muted">'+esc(x.date)+' · '+esc(x.mood)+' · '+esc(x.category||'自我认知')+(x.deletedAt?' · 已删除':'')+'</div><div class="row">'+(x.tags||[]).map(t=>'<span class="pill small">#'+esc(t)+'</span>').join('')+'</div><p>'+esc(x.body).slice(0,220)+(String(x.body||'').length>220?'…':'')+'</p><div class="actions">'+(x.deletedAt?'<button class="small" data-restore="'+x.id+'">恢复</button><button class="small danger" data-purge="'+x.id+'">永久删除</button>':'<button class="small" data-view="'+x.id+'">详情</button><button class="small" data-fav="'+x.id+'">'+(x.favorite?'取消收藏':'★ 收藏')+'</button><button class="small" data-edit="'+x.id+'">编辑</button><button class="small danger" data-delete="'+x.id+'">移入回收站</button>')+'</div></article>').join('')||'<p class="muted">这里还没有记录。</p>';
-const unique=[...new Set(activeItems().map(x=>dateKey(x.createdAt||x.id)))].filter(Boolean);$('days').textContent=unique.length;
-let streak=0,day=new Date();day.setHours(0,0,0,0);const set=new Set(unique);while(set.has(day.toISOString().slice(0,10))){streak++;day.setDate(day.getDate()-1)}$('streak').textContent=streak;
+function dateKey(d){const x=new Date(d);if(isNaN(x))return '';const p=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())}
+
+/* ========== 渲染 ========== */
+function render(){
+  renderGrowth();
+  const q=$('search').value.trim().toLowerCase();
+  const pool=activeFilter==='回收站'?items.filter(x=>x.deletedAt):activeFilter==='收藏'?activeItems().filter(x=>x.favorite):activeItems();
+  const filtered=pool.filter(x=>(['全部','收藏','回收站'].includes(activeFilter)||(x.category||'自我认知')===activeFilter)&&
+    (!q||[x.title,x.body,x.mood,x.category,spaceLabel(x.space),(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
+    .slice().sort((a,b)=>b.id-a.id);
+  $('resultCount').textContent=filtered.length+' 条';
+  $('records').innerHTML=filtered.map(x=>'<article class="entry"><strong>'+esc(x.title||'未命名记录')+(x.favorite?'　★':'')+'</strong><div class="muted">'+esc(x.date)+' · '+(x.space?esc(spaceLabel(x.space))+' · ':'')+esc(x.mood)+' · '+esc(x.category||'自我认知')+(x.deletedAt?' · 已删除':'')+'</div><div class="row">'+(x.tags||[]).map(t=>'<span class="pill small">#'+esc(t)+'</span>').join('')+'</div><p>'+esc(x.body).slice(0,220)+(String(x.body||'').length>220?'…':'')+'</p><div class="actions">'+(x.deletedAt?'<button class="small" data-restore="'+x.id+'">恢复</button><button class="small danger" data-purge="'+x.id+'">永久删除</button>':'<button class="small" data-view="'+x.id+'">详情</button><button class="small" data-fav="'+x.id+'">'+(x.favorite?'取消收藏':'★ 收藏')+'</button><button class="small" data-edit="'+x.id+'">编辑</button><button class="small danger" data-delete="'+x.id+'">移入回收站</button>')+'</div></article>').join('')||'<p class="muted">这里还没有记录。</p>';
+  const total=activeItems().length;
+  if(firstRender){$('count').textContent=total;$('count').dataset.cur=total}
+  else countUp($('count'),total);
+  const unique=[...new Set(activeItems().map(x=>dateKey(x.createdAt||x.id)))].filter(Boolean);
+  if(firstRender){$('days').textContent=unique.length;$('days').dataset.cur=unique.length}
+  else countUp($('days'),unique.length);
+  let streak=0,day=new Date();day.setHours(0,0,0,0);const set=new Set(unique);
+  while(set.has(dateKey(day))){streak++;day.setDate(day.getDate()-1)}
+  if(firstRender){$('streak').textContent=streak;$('streak').dataset.cur=streak}
+  else countUp($('streak'),streak);
+  updateSpaceDesc();
 }
-function resetEditor(){editingId=null;$('editorHeading').textContent='今日叩问';$('save').textContent='加密保存';$('cancelEdit').hidden=true;$('title').value='';$('body').value='';$('tags').value='';$('category').value='自我认知';setMood('平静')}
+function resetEditor(){
+  editingId=null;$('editorHeading').textContent='今日叩问';$('save').textContent='加密保存';
+  $('cancelEdit').hidden=true;$('title').value='';$('body').value='';$('tags').value='';
+  $('category').value='自我认知';setMood('平静');
+}
 function setMood(v){mood=v;[...$('moods').children].forEach(b=>b.classList.toggle('active',b.textContent===v))}
 $('moods').onclick=e=>{if(e.target.tagName==='BUTTON')setMood(e.target.textContent)};
+$('spaceRow').onclick=e=>{
+  const c=e.target.closest('[data-space]');
+  if(!c||c.dataset.space===currentSpace)return;
+  applySpace(c.dataset.space,true);
+  if(c.scrollIntoView)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'});
+};
 $('unlock').onclick=unlock;
-$('dock').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const target=$(b.dataset.go);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===b))};
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+/* 底部导航：滚动定位 + 滑块跟随 */
+$('dock').onclick=e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const target=$(b.dataset.go);
+  if(target)target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===b));
+  moveDock(b);
+};
 if('IntersectionObserver' in window){
- const navObserver=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const btn=document.querySelector('.dock-item[data-go="'+visible.target.id+'"]');if(btn)document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===btn))},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
- ['writeSection','growthSection','reviewSection','archiveSection','privacySection'].forEach(id=>{const el=$(id);if(el)navObserver.observe(el)});
+  const navObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!visible)return;
+    const btn=document.querySelector('.dock-item[data-go="'+visible.target.id+'"]');
+    if(btn){document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x===btn));moveDock(btn)}
+  },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
+  ['writeSection','growthSection','reviewSection','archiveSection','privacySection'].forEach(id=>{const el=$(id);if(el)navObserver.observe(el)});
 }
+addEventListener('resize',()=>syncDock());
+addEventListener('orientationchange',()=>setTimeout(syncDock,260));
+
+/* ========== 成长数据 ========== */
 function renderGrowth(){
- const now=new Date(),day0=new Date(now);day0.setHours(0,0,0,0);
- const goal=Math.max(1,Math.min(7,Number(localStorage.getItem('mt-weekly-goal')||3)));
- $('weeklyGoal').value=String(goal);
- const monday=new Date(day0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
- const dates=new Set(activeItems().map(x=>dateKey(x.createdAt||x.id)));
- let week=0;for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(d.getDate()+i);if(d<=day0&&dates.has(d.toISOString().slice(0,10)))week++}
- $('goalProgress').textContent=week+' / '+goal+' 天';
- $('goalMessage').textContent=week>=goal?'本周目标已达成，保持节奏！':'本周还差 '+(goal-week)+' 天，留一点时间给自己。';
- const counts={};for(const x of activeItems()){const k=dateKey(x.createdAt||x.id);if(k)counts[k]=(counts[k]||0)+1}
- const cells=[];for(let i=363;i>=0;i--){const d=new Date(day0);d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10),n=counts[k]||0;cells.push('<i data-v="'+(n===0?0:n===1?1:n===2?2:n<=4?3:4)+'" title="'+k+'：'+n+' 篇"></i>')}
- $('heatmap').innerHTML=cells.join('');
- $('heatSummary').textContent='过去一年记录 '+Object.keys(counts).filter(k=>k>=new Date(day0.getFullYear()-1,day0.getMonth(),day0.getDate()).toISOString().slice(0,10)).length+' 天';
+  const now=new Date(),day0=new Date(now);day0.setHours(0,0,0,0);
+  const goal=Math.max(1,Math.min(7,Number(localStorage.getItem('mt-weekly-goal')||3)));
+  $('weeklyGoal').value=String(goal);
+  const monday=new Date(day0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const dates=new Set(activeItems().map(x=>dateKey(x.createdAt||x.id)));
+  let week=0;
+  for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(d.getDate()+i);if(d<=day0&&dates.has(dateKey(d)))week++}
+  $('goalProgress').textContent=week+' / '+goal+' 天';
+  $('goalMessage').textContent=week>=goal?'本周目标已达成，保持节奏！':'本周还差 '+(goal-week)+' 天，留一点时间给自己。';
+  const counts={};
+  for(const x of activeItems()){const k=dateKey(x.createdAt||x.id);if(k)counts[k]=(counts[k]||0)+1}
+  const cells=[];
+  for(let i=363;i>=0;i--){
+    const d=new Date(day0);d.setDate(d.getDate()-i);
+    const k=dateKey(d),n=counts[k]||0;
+    cells.push('<i data-v="'+(n===0?0:n===1?1:n===2?2:n<=4?3:4)+'" title="'+k+'：'+n+' 篇"></i>');
+  }
+  const heat=$('heatmap');
+  heat.innerHTML=cells.join('');
+  if(!reduce&&!heatAnimated){
+    heat.classList.add('anim');
+    [...heat.children].forEach((c,i)=>{c.style.animationDelay=Math.min(i%26*11,330)+'ms'});
+    heatAnimated=true;
+  }
+  const yearAgo=dateKey(new Date(day0.getFullYear()-1,day0.getMonth(),day0.getDate()));
+  $('heatSummary').textContent='过去一年记录 '+Object.keys(counts).filter(k=>k>=yearAgo).length+' 天';
 }
 $('weeklyGoal').onchange=e=>{localStorage.setItem('mt-weekly-goal',String(e.target.value));renderGrowth()};
+
+/* ========== 时光回顾 ========== */
 function showReview(matches,title){
- const box=$('reviewResult');box.innerHTML='<strong>'+esc(title)+'</strong>'+ (matches.length?matches.map(x=>'<article><b>'+esc(x.title||'未命名记录')+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.mood)+'</div><p>'+esc(x.body||'').slice(0,500)+'</p></article>').join(''):'<p>没有找到这一天附近的记录。也许那天你选择了安静地生活。</p>');
+  const box=$('reviewResult');
+  box.classList.remove('detail-enter');void box.offsetWidth;box.classList.add('detail-enter');
+  box.innerHTML='<strong>'+esc(title)+'</strong>'+(matches.length
+    ?matches.map(x=>'<article><b>'+esc(x.title||'未命名记录')+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.mood)+'</div><p>'+esc(x.body||'').slice(0,500)+'</p></article>').join('')
+    :'<p>没有找到这一天附近的记录。也许那天你选择了安静地生活。</p>');
 }
-$('review30').onclick=()=>{const target=new Date();target.setDate(target.getDate()-30);const key0=target.toISOString().slice(0,10);const matches=items.filter(x=>dateKey(x.createdAt||x.id)===key0);showReview(matches,'30 天前 · '+key0)};
-$('reviewYear').onclick=()=>{const d=new Date();d.setFullYear(d.getFullYear()-1);const m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');const matches=items.filter(x=>{const k=dateKey(x.createdAt||x.id);return k&&k.slice(5)===m+'-'+day});showReview(matches,'去年今日 · '+m+'-'+day)};
-$('pdf').onclick=()=>{window.print()};
-$('voice').onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$('voiceStatus').textContent='当前 WebView 暂不支持语音识别，请使用键盘输入。';return}
- const rec=new SR();rec.lang='zh-CN';rec.interimResults=true;rec.continuous=true;
- $('voiceStatus').textContent='正在聆听…请开始说话';
- rec.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;$('body').value+=' '+text};
- rec.onerror=()=>{$('voiceStatus').textContent='语音识别未成功，请检查麦克风权限或网络。'};
- rec.onend=()=>{$('voiceStatus').textContent='语音输入已结束。'};
- rec.start();
+$('review30').onclick=()=>{
+  const target=new Date();target.setDate(target.getDate()-30);
+  const key0=dateKey(target);
+  showReview(items.filter(x=>dateKey(x.createdAt||x.id)===key0),'30 天前 · '+key0);
 };
-$('save').onclick=async()=>{if(!key)return;const title=$('title').value.trim(),body=$('body').value.trim();if(!title&&!body){$('status').textContent='请先写下一点思考。';return}
-const now=new Date(),tags=$('tags').value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean).slice(0,12);if(editingId!==null){const i=items.findIndex(x=>x.id===editingId);if(i>=0)items[i]={...items[i],mood,category:$('category').value,title,body,tags,updatedAt:now.toISOString()}}
-else items.push({id:Date.now(),createdAt:now.toISOString(),date:now.toLocaleDateString('zh-CN'),mood,category:$('category').value,title,body,tags,favorite:false,deletedAt:null});
-await persist();resetEditor();render();$('status').textContent='已加密保存到本设备。'};
+$('reviewYear').onclick=()=>{
+  const d=new Date();d.setFullYear(d.getFullYear()-1);
+  const m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+  showReview(items.filter(x=>{const k=dateKey(x.createdAt||x.id);return k&&k.slice(5)===m+'-'+day}),'去年今日 · '+m+'-'+day);
+};
+$('pdf').onclick=()=>{window.print()};
+
+/* ========== 语音 ========== */
+$('voice').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('voiceStatus').textContent='当前 WebView 暂不支持语音识别，请使用键盘输入。';return}
+  const rec=new SR();rec.lang='zh-CN';rec.interimResults=true;rec.continuous=true;
+  $('voiceStatus').textContent='正在聆听…请开始说话';
+  rec.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;$('body').value+=' '+text};
+  rec.onerror=()=>{$('voiceStatus').textContent='语音识别未成功，请检查麦克风权限或网络。'};
+  rec.onend=()=>{$('voiceStatus').textContent='语音输入已结束。'};
+  rec.start();
+};
+
+/* ========== 保存 ========== */
+$('save').onclick=async()=>{
+  if(!key)return;
+  const title=$('title').value.trim(),body=$('body').value.trim();
+  if(!title&&!body){$('status').textContent='请先写下一点思考。';return}
+  const now=new Date(),tags=$('tags').value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+  if(editingId!==null){
+    const i=items.findIndex(x=>x.id===editingId);
+    if(i>=0)items[i]={...items[i],mood,category:$('category').value,title,body,tags,updatedAt:now.toISOString()};
+  }else{
+    items.push({id:Date.now(),createdAt:now.toISOString(),date:now.toLocaleDateString('zh-CN'),space:currentSpace,mood,category:$('category').value,title,body,tags,favorite:false,deletedAt:null});
+  }
+  await persist();resetEditor();render();
+  const card=$('writeSection');
+  card.classList.remove('saved');void card.offsetWidth;card.classList.add('saved');
+  setTimeout(()=>card.classList.remove('saved'),700);
+  $('status').textContent='已加密保存到本设备。';
+};
 $('cancelEdit').onclick=resetEditor;
-$('records').onclick=async e=>{const view=e.target.closest('[data-view]'),fav=e.target.closest('[data-fav]'),restore=e.target.closest('[data-restore]'),purge=e.target.closest('[data-purge]');const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(view){const x=items.find(i=>i.id===Number(view.dataset.view));if(!x)return;$('detailPanel').classList.remove('hidden');$('detailPanel').innerHTML='<div class="topline"><strong>'+esc(x.title||'未命名记录')+'</strong><button class="small" id="closeDetail">收起</button></div><div class="muted">'+esc(x.date)+' · '+esc(x.mood)+' · '+esc(x.category)+'</div><p style="white-space:pre-wrap;line-height:1.8">'+esc(x.body)+'</p><div class="muted">标签：'+(x.tags||[]).map(esc).join('、')+'</div>';$('closeDetail').onclick=()=>$('detailPanel').classList.add('hidden');return}if(fav){const x=items.find(i=>i.id===Number(fav.dataset.fav));if(x){x.favorite=!x.favorite;await persist();render()}return}if(restore){const x=items.find(i=>i.id===Number(restore.dataset.restore));if(x){x.deletedAt=null;await persist();render()}return}if(purge){if(!confirm('永久删除后无法恢复，确定继续吗？'))return;items=items.filter(i=>i.id!==Number(purge.dataset.purge));await persist();render();return}if(edit){const x=items.find(i=>i.id===Number(edit.dataset.edit));if(!x)return;editingId=x.id;$('editorHeading').textContent='编辑思考记录';$('save').textContent='保存修改';$('cancelEdit').hidden=false;$('title').value=x.title||'';$('body').value=x.body||'';$('tags').value=(x.tags||[]).join('、');$('category').value=x.category||'自我认知';setMood(x.mood||'平静');window.scrollTo({top:0,behavior:'smooth'})}
-if(del){const id=Number(del.dataset.delete);if(!confirm('将这条记录移入回收站？你之后仍可恢复。'))return;const x=items.find(x=>x.id===id);if(x)x.deletedAt=new Date().toISOString();if(editingId===id)resetEditor();await persist();render();$('status').textContent='已移入回收站，可在回收站中恢复。'}}
+
+/* ========== 档案操作 ========== */
+$('records').onclick=async e=>{
+  const view=e.target.closest('[data-view]'),fav=e.target.closest('[data-fav]'),restore=e.target.closest('[data-restore]'),
+        purge=e.target.closest('[data-purge]'),edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+  if(view){
+    const x=items.find(i=>i.id===Number(view.dataset.view));if(!x)return;
+    const panel=$('detailPanel');
+    panel.classList.remove('hidden');panel.classList.remove('detail-enter');void panel.offsetWidth;panel.classList.add('detail-enter');
+    panel.innerHTML='<div class="topline"><strong>'+esc(x.title||'未命名记录')+'</strong><button class="small" id="closeDetail">收起</button></div><div class="muted">'+esc(x.date)+' · '+(x.space?esc(spaceLabel(x.space))+' · ':'')+esc(x.mood)+' · '+esc(x.category)+'</div><p style="white-space:pre-wrap;line-height:1.8">'+esc(x.body)+'</p><div class="muted">标签：'+(x.tags||[]).map(esc).join('、')+'</div>';
+    $('closeDetail').onclick=()=>panel.classList.add('hidden');
+    return;
+  }
+  if(fav){const x=items.find(i=>i.id===Number(fav.dataset.fav));if(x){x.favorite=!x.favorite;await persist();render()}return}
+  if(restore){const x=items.find(i=>i.id===Number(restore.dataset.restore));if(x){x.deletedAt=null;await persist();render()}return}
+  if(purge){if(!confirm('永久删除后无法恢复，确定继续吗？'))return;items=items.filter(i=>i.id!==Number(purge.dataset.purge));await persist();render();return}
+  if(edit){
+    const x=items.find(i=>i.id===Number(edit.dataset.edit));if(!x)return;
+    editingId=x.id;$('editorHeading').textContent='编辑思考记录';$('save').textContent='保存修改';$('cancelEdit').hidden=false;
+    $('title').value=x.title||'';$('body').value=x.body||'';$('tags').value=(x.tags||[]).join('、');
+    $('category').value=x.category||'自我认知';setMood(x.mood||'平静');
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  }
+  if(del){
+    const id=Number(del.dataset.delete);
+    if(!confirm('将这条记录移入回收站？你之后仍可恢复。'))return;
+    const x=items.find(x=>x.id===id);if(x)x.deletedAt=new Date().toISOString();
+    if(editingId===id)resetEditor();
+    await persist();render();$('status').textContent='已移入回收站，可在回收站中恢复。';
+  }
+};
 $('search').oninput=render;
 $('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;[...$('filters').children].forEach(x=>x.classList.toggle('active',x===b));render()};
-$('export').onclick=()=>{const md='# 知念 MindTrace\n\n'+activeItems().slice().sort((a,b)=>a.id-b.id).map(x=>'## '+x.date+' · '+x.mood+' · '+(x.category||'自我认知')+'\n\n**'+(x.title||'')+'**\n\n'+(x.body||'')).join('\n\n---\n\n');download('mindtrace-export.md',md,'text/markdown')};
+
+/* ========== 导出与备份 ========== */
+$('export').onclick=()=>{
+  const md='# 知念 MindTrace\n\n'+activeItems().slice().sort((a,b)=>a.id-b.id)
+    .map(x=>'## '+x.date+' · '+(x.space?spaceLabel(x.space)+' · ':'')+x.mood+' · '+(x.category||'自我认知')+'\n\n**'+(x.title||'')+'**\n\n'+(x.body||'')).join('\n\n---\n\n');
+  download('mindtrace-export.md',md,'text/markdown');
+};
 $('backup').onclick=()=>{const data=localStorage.getItem('mt-v1');if(data)download('mindtrace-encrypted-backup.json',data,'application/json')};
 $('restore').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const previousKey=key;try{const cfg=JSON.parse(await f.text());if(!cfg.salt||!cfg.check||!cfg.items)throw Error('format');key=await derive($('pass').value,un64(cfg.salt));const check=await open(cfg.check);if(check.ok!=='mindtrace')throw Error('password');const restored=await open(cfg.items);if(!Array.isArray(restored))throw Error('data');if(!confirm('备份密码验证成功。恢复将替换本机当前全部记录，建议先导出当前备份。继续吗？')){key=previousKey;return}localStorage.setItem('mt-v1',JSON.stringify(cfg));items=restored;render();$('backupStatus').textContent='备份恢复成功。'}catch(err){key=previousKey;$('backupStatus').textContent='恢复失败：文件无效，或当前密码与备份密码不一致。'}finally{e.target.value=''}};
+$('restoreFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const previousKey=key;
+  try{
+    const cfg=JSON.parse(await f.text());
+    if(!cfg.salt||!cfg.check||!cfg.items)throw Error('format');
+    key=await derive($('pass').value,un64(cfg.salt));
+    const check=await open(cfg.check);
+    if(check.ok!=='mindtrace')throw Error('password');
+    const restored=await open(cfg.items);
+    if(!Array.isArray(restored))throw Error('data');
+    if(!confirm('备份密码验证成功。恢复将替换本机当前全部记录，建议先导出当前备份。继续吗？')){key=previousKey;return}
+    localStorage.setItem('mt-v1',JSON.stringify(cfg));
+    items=restored;render();$('backupStatus').textContent='备份恢复成功。';
+  }catch(err){key=previousKey;$('backupStatus').textContent='恢复失败：文件无效，或当前密码与备份密码不一致。'}
+  finally{e.target.value=''}
+};
 function download(n,t,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('pass').focus();
 </script></body></html>
