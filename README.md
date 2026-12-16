@@ -2,7 +2,9 @@
 
 一款私密思考日记。写下真实的念头，让每一次反省都留下痕迹。
 
-在线体验：https://4mbhp3dzvwdts.doubao.link/app/app_17m2md2cquc
+在线体验（GitHub Pages）：https://davi2026-agi.github.io/mindtrace/
+
+备用入口：https://4mbhp3dzvwdts.doubao.link/app/app_17m2md2cquc
 
 ## 它是什么
 
@@ -33,6 +35,8 @@
 ## 运行
 
 直接用浏览器打开 `src/index.html` 即可，无需安装。
+
+线上版本由 `.github/workflows/pages.yml` 部署：推送到 `main` 后自动把 `src/` 发布到 GitHub Pages。
 
 如需打包成 App（Capacitor）：
 
